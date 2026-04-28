@@ -11,15 +11,15 @@ does not ship a second model picker.
 
 ## Install
 
-```sh
+```bash
 pi install /absolute/path/to/pi-omlx-picker
 ```
 
 ## Configure
 
-Copy `.env-example` to `.env` or export these in your shell:
+Copy `.env.example` to `.env` or export these in your shell:
 
-```sh
+```bash
 export OMLX_BASE_URL="http://127.0.0.1:8000/v1"
 export OMLX_API_KEY="omlx-..."
 ```
