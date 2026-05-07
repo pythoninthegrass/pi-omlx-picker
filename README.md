@@ -1,5 +1,7 @@
 # Pi OMLX Bridge
 
+> Forked from [PeachlifeAB/pi-omlx-picker](https://github.com/PeachlifeAB/pi-omlx-picker) by [David Åberg](https://github.com/PeachlifeAB).
+
 Pi extension that registers an `omlx` provider from a live OMLX server and maps
 OMLX `model_settings.json` metadata into Pi-native model behavior.
 
