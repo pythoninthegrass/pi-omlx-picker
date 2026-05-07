@@ -14,7 +14,7 @@ does not ship a second model picker.
 ## Install
 
 ```bash
-pi install /absolute/path/to/pi-omlx-picker
+pi install git:github.com/pythoninthegrass/pi-omlx-picker@main
 ```
 
 ## Configure
