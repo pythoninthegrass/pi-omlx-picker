@@ -41,7 +41,7 @@ Each event handler **only acts when `ctx.model?.provider === "omlx"`**, so the e
 
 ### OMLX compatibility layers
 
-OMLX models (especially during `/autoplan` skill execution) regress in three ways: empty completions, preamble-only stubs, and narrated bash without tool calls. Three modules cooperate to defend against this — see `docs/design.md` for the UX contract.
+OMLX models (especially during `/autoplan` skill execution) regress in three ways: empty completions, preamble-only stubs, and narrated bash without tool calls. Three modules cooperate to defend against this — see `docs/architecture.md` for the UX contract.
 
 - **`src/overlay.ts`** — `before_provider_request`: rewrites the latest `<skill name="gstack-autoplan">` user message with a stricter execution contract (`/no_think`, no preamble, no fenced bash, immediate tool call). Idempotent via the marker string `[OMLX compatibility overlay applied by pi-omlx-picker.]`.
 - **`src/context.ts`** — `context` event: drops synthetic `omlx-status` messages, then compacts (a) repeated inline skill blobs from earlier failed retries, (b) assistant stubs sandwiched between repeated invocations, (c) oversized inline skill blobs, (d) very large messages once total exceeds `CONTEXT_CHAR_BUDGET`. The most recent `KEEP_RECENT_MESSAGES` are always preserved.

@@ -1,4 +1,4 @@
-# pi-omlx-picker Design
+# pi-omlx-picker Architecture
 
 ## Purpose
 
