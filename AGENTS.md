@@ -8,7 +8,7 @@ This file provides guidance to AI agents when working with code in this reposito
 - `npm run typecheck` — `tsc --noEmit` against `tsconfig.json`.
 - Run a single test file: `node --import tsx --test test/catalog.test.ts`.
 - Run a single test by name: `node --import tsx --test --test-name-pattern='parseModelsResponse extracts' test/catalog.test.ts`.
-- Install into Pi locally: `pi install /absolute/path/to/pi-omlx-picker` (the extension entry is `./index.ts`, declared in `package.json` under `pi.extensions`).
+- Install into Pi: `pi install git:github.com/pythoninthegrass/pi-omlx-picker@main` (the extension entry is `./index.ts`, declared in `package.json` under `pi.extensions`). For local development: `pi install /absolute/path/to/pi-omlx-picker`.
 
 ## Required environment
 
