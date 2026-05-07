@@ -36,8 +36,8 @@ function main(): void {
 
 	section("NEXT CHECKS");
 	line("Use /omlx-status for live in-Pi active session state.");
-	line("Use `mise run debug:omlx` for OMLX model settings, model files, templates, and OMLX cache state.");
-	line("Use `mise run debug:pi -- timeline [session-id|session-file|iso-time]` for a tight Pi+OMLX event window.");
+	line("Use `deno task debug:omlx` for OMLX model settings, model files, templates, and OMLX cache state.");
+	line("Use `deno task debug:pi -- timeline [session-id|session-file|iso-time]` for a tight Pi+OMLX event window.");
 }
 
 function printInstall(): void {

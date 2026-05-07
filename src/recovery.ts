@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import type { BoundaryGarbageDiagnosis } from "./boundary-garbage.ts";
 
 const PREVIEW_CHARS = 240;

@@ -85,72 +85,14 @@ OMLX error.
 
 ## Debugging
 
-Start with [docs/DEBUG.md](docs/DEBUG.md) for the triage order and first checkpoints.
-
-Structured logs are written to:
-
-```text
-~/.pi/packages/pi-omlx-picker/log/provider-debug.log
-```
-
-The bridge emits normalized incomplete-stop facts on Pi's shared event bus:
-
-```text
-pi-omlx-picker:incomplete-stop
-```
-
-The payload is bounded and contains derived facts only, not raw branch messages
-or workflow/task guesses.
-
-`/omlx-status` also summarizes the active Pi session branch: session file/id,
-message and token counts, last assistant stop diagnosis, recent stop anomalies,
-and recovery-message counts. This is intended to make "agent stopped instead of
-writing/editing" failures diagnosable without manually opening the JSONL first.
+See [docs/debug.md](docs/debug.md) for log locations, the incomplete-stop event bus payload,
+and `/omlx-status` session diagnostics.
 
 ## Live Smoke
 
-With an OMLX server running:
-
-```sh
-mise run smoke:omlx
-```
-
-The smoke checks `/models/status`, one reasoning model, one non-thinking model,
-and a tool-flow request. Override model selection when needed:
-
-```sh
-OMLX_BASE_URL=http://127.0.0.1:8008/v1 \
-OMLX_API_KEY=local \
-OMLX_REASONING_MODEL=Qwen3.6-27B-MLX-8bit-Ultra \
-OMLX_NON_THINKING_MODEL=some-non-thinking-model \
-mise run smoke:omlx
-```
-
-Each run writes proof to:
-
-```text
-./log/smoke-test/<timestamp>.json
-```
+See [docs/smoke.md](docs/smoke.md) for how to run the live smoke suite and override model
+selection.
 
 ## Local Qwen3.6 Lane Note
 
-A local Pi/OMLX failure that consumed roughly a day of debugging turned out to
-be a template/tool-parser lane issue, not just a thinking-budget issue.
-
-What finally fixed the local `qwen36-haiku` lane:
-
-- copy `$HOME/models/qwen36-opus/chat_template.jinja`
-  to `$HOME/models/qwen36-haiku/chat_template.jinja`
-- keep haiku on the same XML tool-call template shape as opus for Pi agentic use
-
-Current local proof:
-
-- the two files are byte-identical
-- shared SHA-256: `a31e6a4bd67c97172b2ed4f4cdd59313f717db2e7ff5f5b417a2550aaab9eb5b`
-
-Important boundary:
-
-- this is a local OMLX/Qwen runtime note
-- do not treat it as a generic guarantee that the bridge alone fixes bad tool-call lanes
-- if a sibling lane works and one lane repeatedly stops with thinking-only/no-tool turns,
-  inspect the model chat template and runtime parser first
+See [docs/qwen.md](docs/qwen.md).

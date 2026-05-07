@@ -1,0 +1,68 @@
+{
+  "$schema": "https://deno.land/x/deno/cli/schemas/config-file.v1.json",
+
+  // Creates physical node_modules for npm package compatibility (@mariozechner/pi-*)
+  "nodeModulesDir": "auto",
+
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["ES2022", "DOM"]
+  },
+
+  // Tasks for common operations (use `deno task <name>` to run)
+  "tasks": {
+    // Dependency management
+    "install": "deno install",
+
+    // Testing
+    "test": "deno test -A test/*.test.ts",
+
+    // Type checking
+    "typecheck": "deno check index.ts test/*.test.ts scripts/*.ts",
+
+    // Debug and smoke-test scripts
+    "debug:omlx": "deno run -A scripts/debug-omlx.ts",
+    "debug:pi": "deno run -A scripts/debug-pi.ts",
+    "smoke:omlx": "deno run -A scripts/smoke-live-omlx.ts"
+  },
+
+  "lint": {
+    "include": [
+      "index.ts",
+      "src/**/*.ts",
+      "test/**/*.ts",
+      "scripts/**/*.ts"
+    ],
+
+    "exclude": [
+      "node_modules/"
+    ],
+
+    "rules": {
+      "tags": ["recommended"],
+
+      // Pi SDK event payloads are typed as `any` intentionally — the SDK types
+      // don't yet cover every event shape the extension subscribes to.
+      "exclude": ["no-explicit-any"]
+    }
+  },
+
+  "fmt": {
+    "include": [
+      "index.ts",
+      "src/**/*.ts",
+      "test/**/*.ts",
+      "scripts/**/*.ts"
+    ],
+
+    "exclude": [
+      "node_modules/"
+    ],
+
+    "useTabs": true,
+    "lineWidth": 120,
+    "semiColons": true,
+    "singleQuote": false,
+    "proseWrap": "preserve"
+  }
+}

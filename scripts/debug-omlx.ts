@@ -83,7 +83,7 @@ function main(): void {
 
 	section("NEXT CHECKS");
 	line("Use /omlx-status for live Pi session state. This task is shell-visible filesystem diagnostics.");
-	line("Use `mise run smoke:omlx` when you need a live OMLX request check.");
+	line("Use `deno task smoke:omlx` when you need a live OMLX request check.");
 }
 
 function section(title: string): void {
